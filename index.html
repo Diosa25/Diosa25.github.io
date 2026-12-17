@@ -228,17 +228,17 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .vending-graphic{
   position:relative;
   z-index:2;
-  width:84%;
-  padding:14px;
+  width:86%;
+  padding:16px;
   border-radius:14px;
   border:1px solid rgba(96,165,250,.35);
-  background:rgba(6,12,26,.85);
+  background:rgba(6,12,26,.9);
   text-align:center;
 }
 .vending-graphic .vg-title{
   font-family:var(--font-display);
   font-weight:700;
-  font-size:.85rem;
+  font-size:.88rem;
   letter-spacing:.08em;
   color:var(--blue-3);
   text-transform:uppercase;
@@ -246,23 +246,24 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .vending-graphic .vg-slots{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin-top:10px;
+  gap:7px;
+  margin-top:12px;
 }
 .vending-graphic .vg-slot{
-  padding:7px 4px;
+  padding:8px 5px;
   border-radius:8px;
-  background:rgba(59,130,246,.16);
-  border:1px solid rgba(96,165,250,.28);
-  font-size:.68rem;
+  background:rgba(59,130,246,.18);
+  border:1px solid rgba(96,165,250,.32);
+  font-size:.7rem;
   font-weight:600;
   color:#dbeafe;
 }
 .vending-graphic .vg-status{
-  margin-top:9px;
-  font-size:.7rem;
+  margin-top:10px;
+  font-size:.72rem;
   color:var(--blue-2);
-  letter-spacing:.05em;
+  letter-spacing:.06em;
+  font-weight:500;
 }
 
 .project-gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
@@ -660,14 +661,14 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
-        <!-- 8. COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER (NEW) -->
+        <!-- 8. COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER -->
         <article class="project">
           <div class="project-visual vending-visual">
             <div class="p-fallback">COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER</div>
             <img src="coffeevending.jpg" alt="Coin-Operated Coffee Vending Machine Controller"
                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
                  onload="markHasImg(this)"
-                 onerror="tryImgFallback(this, ['coffee.jpg','vending.jpg','vendingmachine.jpg','coffeevending.jpg','assets/coffeevending.jpg'])">
+                 onerror="tryImgFallback(this, ['coffee.jpg','vending.jpg','vendingmachine.jpg','robotics.jpg','assets/coffeevending.jpg'])">
             <div class="vending-graphic">
               <div class="vg-title">Coffee Vending Controller</div>
               <div class="vg-slots">
