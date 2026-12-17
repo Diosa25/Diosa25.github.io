@@ -46,7 +46,7 @@ section[id]{scroll-margin-top:118px;}
 
 /* HEADER & ALWAYS-VISIBLE NAV */
 .site-header{
-  position:sticky;top:0;z-index:100;background:rgba(4,6,12,.9);
+  position:sticky;top:0;z-index:100;background:rgba(4,6,12,.92);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
 }
 .header-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:10px;}
@@ -194,22 +194,75 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .project{display:flex;flex-direction:column;padding:13px;border:1px solid var(--border);border-radius:20px;background:var(--surface);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
 .project:hover{transform:translateY(-5px);border-color:var(--border-2);box-shadow:0 24px 60px -22px rgba(59,130,246,.65);}
 .project-visual{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
-.project-visual img,.project-gallery img{width:100%;height:100%;object-fit:cover;}
+.project-visual img,.project-gallery img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2;}
 
-/* ALERTNET PORTRAIT IMAGE CENTERED IN FRAME */
+/* ALERTNET PORTRAIT IMAGE — CENTERED IN THE MIDDLE OF FRAME */
 .project-visual.portrait-fit{
-  background:radial-gradient(circle at center,#16284d 0%,#070b14 78%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:10px;
+  aspect-ratio: 3 / 4;
+  background: radial-gradient(circle at center, #16284d 0%, #070b14 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
 }
 .project-visual.portrait-fit img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center center;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+  position: relative;
+  z-index: 2;
+}
+
+/* COFFEE VENDING CONTROLLER VISUAL */
+.vending-visual{
+  background:radial-gradient(circle at 30% 20%,#1b3a6b 0%,#091122 70%,#050812 100%);
+  display:grid;
+  place-items:center;
+}
+.vending-graphic{
+  position:relative;
+  z-index:2;
+  width:84%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(96,165,250,.35);
+  background:rgba(6,12,26,.85);
+  text-align:center;
+}
+.vending-graphic .vg-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.85rem;
+  letter-spacing:.08em;
+  color:var(--blue-3);
+  text-transform:uppercase;
+}
+.vending-graphic .vg-slots{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-top:10px;
+}
+.vending-graphic .vg-slot{
+  padding:7px 4px;
   border-radius:8px;
+  background:rgba(59,130,246,.16);
+  border:1px solid rgba(96,165,250,.28);
+  font-size:.68rem;
+  font-weight:600;
+  color:#dbeafe;
+}
+.vending-graphic .vg-status{
+  margin-top:9px;
+  font-size:.7rem;
+  color:var(--blue-2);
+  letter-spacing:.05em;
 }
 
 .project-gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
@@ -304,7 +357,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
         <a href="#projects" class="btn btn-ghost">View Projects</a>
       </div>
       <div class="hero-meta">
-        <div><span class="num">7+</span><span class="label">Software &amp; Hardware Projects</span></div>
+        <div><span class="num">9</span><span class="label">Software &amp; Hardware Projects</span></div>
         <div><span class="num">5</span><span class="label">Seminars &amp; Workshops</span></div>
         <div><span class="num">4</span><span class="label">Certificates Earned</span></div>
       </div>
@@ -489,11 +542,12 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
       <div class="section-head"><p class="eyebrow">Projects</p><h2>Software, PCBs &amp; <em>hardware builds</em>.</h2></div>
       <div class="projects">
 
-        <!-- 1. ALERTNET (centered in frame) -->
+        <!-- 1. ALERTNET — CENTERED IN MIDDLE OF FRAME -->
         <article class="project">
-          <div class="project-visual portrait-fit">
+          <div class="project-visual portrait-fit" style="display:flex;align-items:center;justify-content:center;">
             <div class="p-fallback">ALERTNET · Hazard &amp; Fire Response UI</div>
             <img src="alertnet.jpg" alt="ALERTNET Centralized Hazard and Fire Response System"
+                 style="width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;margin:auto;"
                  onload="markHasImg(this)" onerror="tryImgFallback(this, ['assets/alertnet.jpg'])">
           </div>
           <div class="project-body">
@@ -606,7 +660,33 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
-        <!-- 8. C PROGRAM RECEIPT OF JCO -->
+        <!-- 8. COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER (NEW) -->
+        <article class="project">
+          <div class="project-visual vending-visual">
+            <div class="p-fallback">COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER</div>
+            <img src="coffeevending.jpg" alt="Coin-Operated Coffee Vending Machine Controller"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+                 onload="markHasImg(this)"
+                 onerror="tryImgFallback(this, ['coffee.jpg','vending.jpg','vendingmachine.jpg','coffeevending.jpg','assets/coffeevending.jpg'])">
+            <div class="vending-graphic">
+              <div class="vg-title">Coffee Vending Controller</div>
+              <div class="vg-slots">
+                <div class="vg-slot">COIN IN</div>
+                <div class="vg-slot">SELECT</div>
+                <div class="vg-slot">DISPENSE</div>
+              </div>
+              <div class="vg-status">CREDIT · READY · RELAY CONTROL</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">Embedded Systems &amp; Automation</p>
+            <h3>Coin-Operated Coffee Vending Machine Controller</h3>
+            <p>A microcontroller-based coin-operated coffee vending machine controller that validates inserted coins, tracks accumulated credit, activates drink selection, and triggers dispensing relays and indicator displays.</p>
+            <ul class="tags"><li>Microcontroller</li><li>Coin Acceptor</li><li>Relay Control</li><li>Automation</li></ul>
+          </div>
+        </article>
+
+        <!-- 9. C PROGRAM RECEIPT OF JCO -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">C Program · Receipt of JCO</div>
