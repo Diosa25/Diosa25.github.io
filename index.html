@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diosamabel B. Penaso — Portfolio</title>
+<meta name="description" content="Online portfolio of Diosamabel Borres Penaso — Computer Engineering student at University of Bohol specializing in software development, PCB design, and hardware systems.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#04060c; --bg-2:#070b14; --surface:rgba(255,255,255,.04); --surface-2:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.1); --border-2:rgba(96,165,250,.48); --text:#e9eefb; --muted:#9aa5be;
+  --blue:#3b82f6; --blue-2:#60a5fa; --blue-3:#93c5fd;
+  --maxw:1140px; --pad:clamp(16px,4vw,36px);
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-display:'Sora','Inter',ui-sans-serif,system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(1100px 750px at 82% -10%,rgba(37,99,235,.24),transparent 62%),
+    radial-gradient(850px 650px at -5% 20%,rgba(59,130,246,.15),transparent 55%),
+    linear-gradient(180deg,#04060c 0%,#071022 48%,#04060c 100%);
+  background-attachment:fixed;
+}
+::selection{background:var(--blue);color:#fff;}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:4px;}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);}
+section[id]{scroll-margin-top:118px;}
+.section{padding:clamp(54px,7vw,92px) 0;}
+
+/* HEADER & ALWAYS-VISIBLE NAV */
+.site-header{
+  position:sticky;top:0;z-index:100;background:rgba(4,6,12,.9);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:10px;}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1rem;letter-spacing:.05em;text-decoration:none;color:var(--text);white-space:nowrap;}
+.logo span{color:var(--blue-2);}
+.header-location{font-size:.78rem;color:var(--muted);letter-spacing:.04em;white-space:nowrap;}
+.main-nav{padding-top:2px;padding-bottom:12px;}
+.nav-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;}
+.nav-list a{
+  display:inline-block;padding:7px 14px;border:1px solid var(--border);border-radius:999px;
+  background:var(--surface);font-size:.82rem;font-weight:500;color:var(--blue-3);text-decoration:none;white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.nav-list a:hover,.nav-list a.active{
+  background:linear-gradient(135deg,rgba(59,130,246,.32),rgba(37,99,235,.18));
+  border-color:var(--blue-2);color:#fff;transform:translateY(-1px);
+}
+
+/* TYPE HELPERS */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-2);}
+.eyebrow::before{content:'';width:24px;height:1.5px;background:var(--blue);flex:none;}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.12;letter-spacing:-.025em;margin:12px 0 0;}
+h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.section-head{max-width:65ch;margin-bottom:clamp(26px,4vw,42px);}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 24px;
+  border:1px solid transparent;border-radius:999px;font-family:inherit;font-size:.9rem;font-weight:600;
+  text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;box-shadow:0 10px 28px -8px rgba(59,130,246,.7);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(59,130,246,.85);}
+.btn-ghost{border-color:var(--border-2);color:var(--blue-3);background:rgba(59,130,246,.08);}
+.btn-ghost:hover{border-color:var(--blue-2);color:#fff;background:rgba(59,130,246,.2);transform:translateY(-2px);}
+
+/* HERO / HOME */
+.hero{position:relative;padding:clamp(44px,6vw,74px) 0 clamp(48px,6vw,76px);overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;}
+.hero-bg .orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;}
+.hero-bg .orb.a{width:42vw;height:42vw;max-width:500px;max-height:500px;top:-18%;right:-6%;background:radial-gradient(circle,rgba(37,99,235,.6),transparent 65%);}
+.hero-bg .orb.b{width:36vw;height:36vw;max-width:440px;max-height:440px;bottom:-18%;left:-8%;background:radial-gradient(circle,rgba(96,165,250,.38),transparent 65%);}
+.hero-bg .grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(96,165,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.07) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 65% at 50% 40%,#000 20%,transparent 80%);
+  mask-image:radial-gradient(ellipse 85% 65% at 50% 40%,#000 20%,transparent 80%);
+}
+.hero-inner{position:relative;max-width:880px;}
+.hero-eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--blue-2);margin:0 0 6px;}
+.hero-title{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,12vw,8.6rem);line-height:.96;letter-spacing:-.035em;margin:0;
+  background:linear-gradient(180deg,#ffffff 0%,#bfdbfe 42%,#3b82f6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 80px rgba(59,130,246,.28);
+}
+.hero-name{margin:clamp(12px,2vw,20px) 0 0;font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.8vw,1.85rem);color:var(--text);}
+.hero-name span{color:var(--blue-2);}
+.hero-role{margin:4px 0 0;font-size:clamp(.92rem,1.5vw,1.05rem);color:var(--blue-3);font-weight:500;}
+.hero-lead{max-width:56ch;margin:16px 0 0;font-size:clamp(.94rem,1.45vw,1.02rem);color:var(--muted);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,50px);margin-top:30px;padding-top:22px;border-top:1px solid var(--border);}
+.hero-meta .num{
+  display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1;
+  background:linear-gradient(120deg,var(--blue-3),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-meta .label{display:block;margin-top:5px;font-size:.76rem;color:var(--muted);}
+
+/* CARDS */
+.card{
+  position:relative;padding:22px 20px;border:1px solid var(--border);border-radius:18px;background:var(--surface);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--border-2);background:var(--surface-2);box-shadow:0 20px 50px -20px rgba(59,130,246,.55);}
+
+/* ABOUT ME — PHOTO RIGHT SIDE */
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(26px,4.5vw,54px);align-items:start;}
+.about-copy p{margin:14px 0 0;color:var(--muted);}
+.about-copy p:first-of-type{margin-top:0;color:#d2dcf0;}
+.about-facts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+.about-facts li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);}
+.about-facts .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(59,130,246,.08));color:var(--blue-2);}
+.about-facts .ico svg{width:18px;height:18px;}
+.about-facts h4{margin:0 0 2px;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.about-facts p{margin:0;font-size:.88rem;color:var(--text);font-weight:500;word-break:break-word;}
+.about-facts a{text-decoration:none;color:var(--text);}
+.about-facts a:hover{color:var(--blue-2);}
+
+.about-photo-wrap{display:flex;justify-content:flex-end;align-items:flex-start;}
+.about-photo-card{
+  position:relative;width:min(100%,310px);border-radius:24px;padding:9px;
+  background:linear-gradient(145deg,rgba(96,165,250,.58),rgba(37,99,235,.14));
+  box-shadow:0 26px 70px -18px rgba(37,99,235,.85);
+}
+.about-photo-frame{position:relative;aspect-ratio:1/1.12;border-radius:17px;overflow:hidden;background:#fff;}
+.about-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.photo-fallback{
+  display:none;width:100%;height:100%;place-items:center;text-align:center;padding:18px;
+  background:linear-gradient(145deg,#102554,#060c1c);color:var(--blue-3);font-size:.84rem;line-height:1.5;
+}
+.about-photo-card.no-img img{display:none;}
+.about-photo-card.no-img .photo-fallback{display:grid;}
+.about-photo-caption{margin-top:10px;padding:10px 14px;border-radius:13px;background:rgba(4,8,18,.65);border:1px solid var(--border);text-align:center;}
+.about-photo-caption strong{display:block;font-family:var(--font-display);font-size:.92rem;color:#fff;}
+.about-photo-caption span{display:block;margin-top:2px;font-size:.76rem;color:var(--blue-3);}
+
+/* EDUCATION */
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(59,130,246,.25));border-radius:2px;}
+.tl-item{position:relative;padding-bottom:28px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:'';position:absolute;left:-29px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg-2);border:2px solid var(--blue-2);box-shadow:0 0 0 4px rgba(59,130,246,.18);}
+.tl-date{display:inline-block;margin-bottom:6px;padding:3px 11px;border:1px solid var(--border-2);border-radius:999px;font-size:.72rem;font-weight:600;color:var(--blue-3);background:rgba(59,130,246,.1);}
+.tl-item h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.1rem;}
+.tl-item .school{display:block;margin-top:3px;font-size:.86rem;color:var(--blue-2);}
+.tl-item p{margin:8px 0 0;font-size:.9rem;color:var(--muted);}
+.tl-item .honors{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:.73rem;font-weight:600;color:var(--blue-3);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);}
+
+/* SEMINARS */
+.seminars{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+.seminar{display:flex;flex-direction:column;}
+.seminar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.seminar-badge{padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-2);border:1px solid rgba(59,130,246,.35);background:rgba(59,130,246,.12);}
+.seminar h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.38;}
+.seminar .host{margin:6px 0 0;font-size:.82rem;font-weight:500;color:var(--blue-2);}
+.seminar p{margin:9px 0 0;font-size:.87rem;color:var(--muted);flex:1;}
+
+/* CERTIFICATES */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+.cert{display:flex;gap:14px;align-items:flex-start;}
+.cert-medal{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(59,130,246,.08));border:1px solid rgba(59,130,246,.3);color:var(--blue-2);}
+.cert-medal svg{width:21px;height:21px;}
+.cert h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.4;}
+.cert .issuer{margin:4px 0 0;font-size:.82rem;color:var(--blue-2);}
+.cert .year{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--blue-3);border:1px solid var(--border);background:rgba(255,255,255,.03);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+.skill-group{padding:22px 20px;border:1px solid var(--border);border-radius:18px;background:var(--surface);}
+.skill-group h3{margin:0 0 16px;font-family:var(--font-display);font-weight:600;font-size:.98rem;display:flex;align-items:center;gap:9px;}
+.skill-group h3::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue-2);box-shadow:0 0 10px var(--blue);}
+.skill{margin-bottom:15px;}
+.skill:last-child{margin-bottom:0;}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.87rem;}
+.skill-head span:last-child{color:var(--blue-2);font-weight:600;}
+.skill-track{height:7px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;}
+.skill-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue-3));box-shadow:0 0 12px rgba(59,130,246,.6);}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:20px;}
+.project{display:flex;flex-direction:column;padding:13px;border:1px solid var(--border);border-radius:20px;background:var(--surface);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+.project:hover{transform:translateY(-5px);border-color:var(--border-2);box-shadow:0 24px 60px -22px rgba(59,130,246,.65);}
+.project-visual{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
+.project-visual img,.project-gallery img{width:100%;height:100%;object-fit:cover;}
+.project-gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
+.p-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:linear-gradient(145deg,#132859,#060b16);color:var(--blue-3);font-family:var(--font-display);font-weight:700;font-size:.98rem;letter-spacing:.06em;z-index:1;}
+.project-visual img,.project-gallery img{position:relative;z-index:2;}
+.project-visual.no-img img,.project-gallery.no-img img{display:none;}
+.project-body{padding:16px 8px 8px;display:flex;flex-direction:column;flex:1;}
+.project-kicker{margin:0;font-size:.71rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-2);}
+.project h3{margin:6px 0 0;font-family:var(--font-display);font-weight:600;font-size:1.18rem;}
+.project p{margin:9px 0 0;font-size:.87rem;color:var(--muted);flex:1;}
+.project .members{margin:9px 0 0;font-size:.78rem;color:var(--blue-3);flex:0;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:14px 0 0;padding:0;}
+.tags li{padding:3px 10px;border:1px solid var(--border);border-radius:999px;font-size:.71rem;color:var(--muted);background:rgba(255,255,255,.02);}
+.project-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.83rem;font-weight:600;text-decoration:none;color:var(--blue-2);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(22px,4vw,42px);align-items:start;}
+.contact-info p{margin:0 0 18px;color:var(--muted);}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.contact-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);}
+.contact-list .ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:linear-gradient(135deg,rgba(59,130,246,.32),rgba(59,130,246,.07));color:var(--blue-2);}
+.contact-list .ico svg{width:17px;height:17px;}
+.contact-list .k{display:block;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.contact-list .v{display:block;font-size:.89rem;font-weight:500;color:var(--text);text-decoration:none;word-break:break-word;}
+.contact-list .v:hover{color:var(--blue-2);}
+.social-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.social-row a{padding:8px 15px;border:1px solid var(--border-2);border-radius:999px;font-size:.8rem;font-weight:500;text-decoration:none;color:var(--blue-3);background:rgba(59,130,246,.09);}
+.social-row a:hover{background:rgba(59,130,246,.22);color:#fff;}
+.form-card{padding:clamp(18px,3vw,28px);border:1px solid var(--border);border-radius:20px;background:var(--surface);}
+.field{margin-bottom:14px;}
+.field label{display:block;margin-bottom:6px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.field input,.field textarea{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:rgba(4,6,12,.6);color:var(--text);font-family:inherit;font-size:.9rem;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(59,130,246,.2);}
+.field textarea{resize:vertical;min-height:110px;}
+.form-note{margin:12px 0 0;font-size:.78rem;color:var(--muted);}
+.form-status{display:none;margin-top:12px;padding:10px 13px;border-radius:10px;font-size:.83rem;color:var(--blue-3);border:1px solid rgba(59,130,246,.35);background:rgba(59,130,246,.12);}
+.form-status.show{display:block;}
+
+/* FOOTER & TO TOP */
+.footer{border-top:1px solid var(--border);padding:22px 0;}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);}
+.footer a{color:var(--muted);text-decoration:none;}
+.footer a:hover{color:var(--blue-2);}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:90;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--border-2);border-radius:50%;background:rgba(6,10,20,.9);color:var(--blue-2);cursor:pointer;}
+.to-top:hover{background:rgba(59,130,246,.25);color:#fff;}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;}
+  .about-photo-wrap{justify-content:center;order:-1;}
+  .about-photo-card{width:230px;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media (max-width:560px){
+  section[id]{scroll-margin-top:132px;}
+  .header-location{display:none;}
+  .nav-list{gap:6px;}
+  .nav-list a{padding:6px 11px;font-size:.77rem;}
+  .about-photo-card{width:210px;}
+  .project-gallery{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="nav">
+  <div class="wrap header-top">
+    <a href="#home" class="logo">DIOSAMABEL<span>.</span>PENASO</a>
+    <span class="header-location">Candijay, Bohol · University of Bohol</span>
+  </div>
+  <nav class="wrap main-nav" aria-label="Portfolio sections">
+    <ul class="nav-list" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#seminars">Seminars</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="grid"></div></div>
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow">Welcome to my</p>
+      <h1 class="hero-title">PORTFOLIO</h1>
+      <p class="hero-name">Diosamabel Borres <span>Penaso</span></p>
+      <p class="hero-role">Computer Engineering Student · Software &amp; Hardware Developer</p>
+      <p class="hero-lead">Bridging code and circuitry — building practical software applications, custom Printed Circuit Boards (PCBs), and embedded hardware systems at the University of Bohol.</p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">About Me</a>
+        <a href="#projects" class="btn btn-ghost">View Projects</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="num">7+</span><span class="label">Software &amp; Hardware Projects</span></div>
+        <div><span class="num">5</span><span class="label">Seminars &amp; Workshops</span></div>
+        <div><span class="num">4</span><span class="label">Certificates Earned</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About Me</p>
+        <h2>Engineering both <em>software and hardware</em>.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I am <strong>Diosamabel Borres Penaso</strong>, a Computer Engineering student at the University of Bohol with a strong foundation in both software development and hardware systems.</p>
+          <p>Driven by a commitment to practical problem-solving, I specialize in bridging code and circuitry — having successfully designed and developed a range of software projects as well as custom Printed Circuit Boards (PCBs).</p>
+          <p>To complement my academic and hands-on laboratory work, I actively participate in industry seminars and technical workshops, continuously expanding my knowledge of emerging technologies and engineering best practices.</p>
+          <p>I am eager to apply my technical skills, adaptability, and collaborative mindset to real-world engineering challenges and professional opportunities.</p>
+          <ul class="about-facts">
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><h4>Location</h4><p>Candijay, Bohol</p></div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <div><h4>Email</h4><p><a href="mailto:diosamabelpenaso22@gmail.com">diosamabelpenaso22@gmail.com</a></p></div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <div><h4>Phone</h4><p><a href="tel:09954758171">09954758171</a></p></div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+              <div><h4>University</h4><p>University of Bohol · BSCOEmPE</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="about-photo-wrap">
+          <div class="about-photo-card" id="profileCard">
+            <div class="about-photo-frame">
+              <img id="profileImg" src="assets/profile.jpg" alt="Diosamabel Borres Penaso" onerror="handleProfileError(this)">
+              <div class="photo-fallback">Save your portrait as <strong>assets/profile.jpg</strong> in your GitHub repository.</div>
+            </div>
+            <div class="about-photo-caption">
+              <strong>Diosamabel B. Penaso</strong>
+              <span>BSCOEmPE · University of Bohol</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Education</p><h2>Academic <em>background</em>.</h2></div>
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-date">Present</span>
+          <h3>Bachelor of Science in Computer Engineering</h3>
+          <span class="school">University of Bohol</span>
+          <p>Focused on software development, hardware systems, microcontrollers, circuit design, numerical methods, and custom PCB fabrication.</p>
+          <span class="honors">BSCOEmPE Student</span>
+        </article>
+        <article class="tl-item">
+          <span class="tl-date">Technical Practice</span>
+          <h3>Hands-On Workshops &amp; Laboratory Training</h3>
+          <span class="school">UB COMPESA · UBYTES · University of Bohol</span>
+          <p>Active participant in AVR Assembly language workshops, system optimization seminars, Sumobot robotics workshops, and programming marathons.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="seminars">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Seminars &amp; Workshops</p><h2>Technical events I've <em>joined</em>.</h2></div>
+      <div class="seminars">
+        <article class="card seminar">
+          <div class="seminar-top"><span class="seminar-badge">Workshop</span></div>
+          <h3>Getting Started with AVR Assembly Language: A Workshop for Beginners</h3>
+          <p class="host">Organizer: UB COMPESA</p>
+          <p>An introductory workshop designed to teach AVR Assembly language to beginners.</p>
+        </article>
+        <article class="card seminar">
+          <div class="seminar-top"><span class="seminar-badge">Seminar</span></div>
+          <h3>Computer Optimization and Utilization Workshop</h3>
+          <p class="host">Organizers: UBYTES &amp; COMPESA</p>
+          <p>A seminar focused on improving system performance and teaching software/hardware optimization techniques.</p>
+        </article>
+        <article class="card seminar">
+          <div class="seminar-top"><span class="seminar-badge">Workshop</span></div>
+          <h3>Sumobot Workshop: Code, Create, Compete</h3>
+          <p class="host">Organizer: UB COMPESA</p>
+          <p>A hands-on workshop where participants learned to design, build, and program robots to compete in a Sumo competition.</p>
+        </article>
+        <article class="card seminar">
+          <div class="seminar-top"><span class="seminar-badge">Webinar</span></div>
+          <h3>Online Webinar: "Introduction to Cybersecurity: Securing the Digital World of Connectivity"</h3>
+          <p class="host">Organizer: Online</p>
+          <p>A comprehensive webinar that explored the basics of cybersecurity and how to secure digital assets in today's connected world.</p>
+        </article>
+        <article class="card seminar">
+          <div class="seminar-top"><span class="seminar-badge">Competition</span></div>
+          <h3>Programathon Participant Certificate</h3>
+          <p class="host">Organizer: University of Bohol</p>
+          <p>A programming marathon that challenged participants to solve real-world problems using their coding skills.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certificates">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Certificates</p><h2>Credentials &amp; <em>achievements</em>.</h2></div>
+      <div class="certs">
+        <article class="card cert">
+          <span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg></span>
+          <div><h3>Computer Optimization and Utilization Workshop</h3><p class="issuer">University of Bohol</p><span class="year">Dec 2024</span></div>
+        </article>
+        <article class="card cert">
+          <span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg></span>
+          <div><h3>Getting Started with AVR Assembly Language</h3><p class="issuer">University of Bohol</p><span class="year">Oct 2024</span></div>
+        </article>
+        <article class="card cert">
+          <span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg></span>
+          <div><h3>Sumobot Workshop: Code, Create, Compete</h3><p class="issuer">University of Bohol</p><span class="year">March 2025</span></div>
+        </article>
+        <article class="card cert">
+          <span class="cert-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg></span>
+          <div><h3>Online Webinar: "Introduction to Cybersecurity: Securing the Digital World of Connectivity"</h3><p class="issuer">Online</p><span class="year">March 2025</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Skills</p><h2>What I <em>work with</em>.</h2></div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <div class="skill"><div class="skill-head"><span>C</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>Java</span><span>80%</span></div><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>Python</span><span>78%</span></div><div class="skill-track"><div class="skill-fill" style="width:78%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>C#</span><span>75%</span></div><div class="skill-track"><div class="skill-fill" style="width:75%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>HTML</span><span>86%</span></div><div class="skill-track"><div class="skill-fill" style="width:86%"></div></div></div>
+        </div>
+        <div class="skill-group">
+          <h3>Engineering &amp; Professional Skills</h3>
+          <div class="skill"><div class="skill-head"><span>PCB Design &amp; Fabrication</span><span>86%</span></div><div class="skill-track"><div class="skill-fill" style="width:86%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>Basic Hardware Knowledge</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>Communication Skills</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>Leadership</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Projects</p><h2>Software, PCBs &amp; <em>hardware builds</em>.</h2></div>
+      <div class="projects">
+
+        <article class="project">
+          <div class="project-visual">
+            <div class="p-fallback">ALERTNET · Hazard &amp; Fire Response UI</div>
+            <img src="assets/alertnet.jpg" alt="ALERTNET Centralized Hazard and Fire Response System">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">Centralized Hazard &amp; Fire Response System</p>
+            <h3>ALERTNET</h3>
+            <p>A centralized hazard and fire response system featuring event loading progress, response coordination, and team monitoring.</p>
+            <p class="members"><strong>Members:</strong> Allen Jomes Beronio, Christian Jay Lontoc, Diosamabel Penaso, Earl Vincent Pilayre, Mariel Ramiso</p>
+            <ul class="tags"><li>System UI</li><li>IoT / Fire Response</li><li>Team Project</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual">
+            <div class="p-fallback">NUMERICAL PROJECT · Root Finding Analysis</div>
+            <img src="assets/numerical.jpg" alt="Numerical Project Root Finding Analysis interface">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">Numerical Methods Analysis</p>
+            <h3>Numerical Project</h3>
+            <p>Interactive tool for Root Finding Analysis (Incremental Search, etc.) and Advanced Matrix Operations, with parameter controls, iteration tables, and equation evaluation.</p>
+            <p class="members"><strong>Developer:</strong> Diosamabel B. Penaso (BSCOEmPE-2)</p>
+            <ul class="tags"><li>Root Finding</li><li>Matrix Operations</li><li>Interactive UI</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual">
+            <div class="p-fallback">KOPI-I-QR-KO Digital Menu</div>
+            <img src="assets/kopi.jpg" alt="KOPI-I-QR-KO Digital Menu and Cart">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">QR Digital Café Ordering</p>
+            <h3>KOPI-I-QR-KO Digital Menu</h3>
+            <p>Digital menu with Coffee, Non-Coffee, Frappe, Tea, and Pastries filters, live cart total, table number, special instructions, and payment method selection.</p>
+            <ul class="tags"><li>Digital Menu</li><li>Cart &amp; Checkout</li><li>Web App</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual">
+            <div class="p-fallback">PC BUILDER · Custom PC Platform</div>
+            <img src="assets/pcbuilder.jpg" alt="PC Builder website interface">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">PC Parts &amp; Compatibility Platform</p>
+            <h3>PC Builder</h3>
+            <p>Build your dream PC with parts compatibility checking, pre-built setups, component browsing, guides, and deals.</p>
+            <ul class="tags"><li>PC Compatibility</li><li>Pre-Builds</li><li>Web UI</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-gallery">
+            <div class="p-fallback">PCB CAD Layout · Etching · Soldering · Acrylic Case</div>
+            <img src="assets/pcb-layout.jpg" alt="PCB layout in CAD software">
+            <img src="assets/pcb-draw.jpg" alt="Drawing PCB traces on copper board">
+            <img src="assets/pcb-solder.jpg" alt="Soldered custom PCB hardware">
+            <img src="assets/pcb-case.jpg" alt="Finished PCB inside clear acrylic enclosure">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">Custom Printed Circuit Board</p>
+            <h3>PCB Design, Etching &amp; Assembly</h3>
+            <p>Designed the schematic and trace layout in CAD, hand-drawn and etched the copper board, soldered the microcontroller, buzzer, sensors, LEDs, resistors, and mounted the final board inside a clear enclosure.</p>
+            <ul class="tags"><li>PCB CAD</li><li>Etching</li><li>Soldering</li><li>Hardware</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-gallery">
+            <div class="p-fallback">Breadboard Circuit · LCD &amp; Microcontroller Prototype</div>
+            <img src="assets/breadboard.jpg" alt="Breadboard prototype with LCD and IC">
+            <img src="assets/robotics.jpg" alt="Microcontroller and sensor prototype">
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">Embedded Systems &amp; Robotics</p>
+            <h3>Breadboard, Microcontroller &amp; Sumobot Builds</h3>
+            <p>Hands-on circuit assemblies using 16x2 LCD displays, IC chips, sensors, jumper wires, and breadboards — including Sumobot workshop prototypes.</p>
+            <ul class="tags"><li>Breadboarding</li><li>Microcontroller</li><li>Sumobot</li></ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual">
+            <div class="p-fallback">C Program · Receipt of JCO</div>
+          </div>
+          <div class="project-body">
+            <p class="project-kicker">C Programming</p>
+            <h3>C Program Receipt of JCO</h3>
+            <p>A simple C program that generates an itemized receipt for JCO orders, showcasing basic programming skills in C, formatted console output, and calculations.</p>
+            <ul class="tags"><li>C</li><li>Console App</li><li>Programming Fundamentals</li></ul>
+            <a class="project-link" href="https://github.com/Diosa25" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Contact</p><h2>Let's connect and <em>build together</em>.</h2></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Feel free to reach out via email, phone, or social media for internships, collaborations, or software and hardware projects.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <div><span class="k">Email</span><a class="v" href="mailto:diosamabelpenaso22@gmail.com">diosamabelpenaso22@gmail.com</a></div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <div><span class="k">Phone</span><a class="v" href="tel:09954758171">09954758171</a></div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><span class="k">Location</span><span class="v">Candijay, Bohol</span></div>
+            </li>
+          </ul>
+          <div class="social-row">
+            <a href="https://www.facebook.com/diosamabel.borrespenaso" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://github.com/Diosa25" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/diosamabel-b-penaso-6286a034a/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.instagram.com/diosa_borres" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <form class="form-card" id="contactForm" novalidate>
+          <div class="field"><label for="name">Your Name</label><input type="text" id="name" name="name" placeholder="Your full name" required></div>
+          <div class="field"><label for="email">Your Email</label><input type="email" id="email" name="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Project inquiry / Collaboration" required></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message..." required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Send Message</button>
+          <p class="form-note">Opens your email app with the message pre-filled to diosamabelpenaso22@gmail.com.</p>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Diosamabel Borres Penaso. All rights reserved.</span>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+function handleProfileError(img){
+  const candidates = ['profile.jpg', 'assets/profile.png', 'profile.png'];
+  const step = Number(img.dataset.step || 0);
+  if (step < candidates.length){
+    img.dataset.step = step + 1;
+    img.src = candidates[step];
+  } else {
+    img.closest('.about-photo-card').classList.add('no-img');
+  }
+}
+document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+const links = [...document.querySelectorAll('#navLinks a')];
+const sections = [...document.querySelectorAll('main section[id]')];
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const id = '#' + entry.target.id;
+      links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === id));
+    });
+  }, { rootMargin:'-35% 0px -55% 0px', threshold:0 });
+  sections.forEach((s) => spy.observe(s));
+}
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = form.name.value.trim(), email = form.email.value.trim(), subject = form.subject.value.trim(), message = form.message.value.trim();
+  if (!name || !email || !subject || !message){
+    status.textContent = 'Please fill in all fields before sending.';
+    status.classList.add('show'); return;
+  }
+  const to = 'diosamabelpenaso22@gmail.com';
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject+' — from '+name)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message)}`;
+  status.textContent = 'Opening your email app… If nothing happens, email diosamabelpenaso22@gmail.com directly.';
+  status.classList.add('show');
+});
+</script>
+</body>
+</html>
