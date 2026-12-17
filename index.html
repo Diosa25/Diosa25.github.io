@@ -129,6 +129,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .about-facts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
 .about-facts li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);}
 .about-facts .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(59,130,246,.08));color:var(--blue-2);}
+.about-facts .ico svg{width:18px;height:18px;}
 .about-facts h4{margin:0 0 2px;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
 .about-facts p{margin:0;font-size:.88rem;color:var(--text);font-weight:500;word-break:break-word;}
 .about-facts a{text-decoration:none;color:var(--text);}
@@ -146,7 +147,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .about-photo-caption strong{display:block;font-family:var(--font-display);font-size:.92rem;color:#fff;}
 .about-photo-caption span{display:block;margin-top:2px;font-size:.76rem;color:var(--blue-3);}
 
-/* EDUCATION */
+/* EDUCATION TIMELINE — ALL 3 LEVELS */
 .timeline{position:relative;padding-left:32px;}
 .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(59,130,246,.25));border-radius:2px;}
 .tl-item{position:relative;padding-bottom:28px;}
@@ -171,6 +172,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
 .cert{display:flex;gap:14px;align-items:flex-start;}
 .cert-medal{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(59,130,246,.08));border:1px solid rgba(59,130,246,.3);color:var(--blue-2);}
+.cert-medal svg{width:21px;height:21px;}
 .cert h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.4;}
 .cert .issuer{margin:4px 0 0;font-size:.82rem;color:var(--blue-2);}
 .cert .year{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--blue-3);border:1px solid var(--border);background:rgba(255,255,255,.03);}
@@ -193,8 +195,23 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .project:hover{transform:translateY(-5px);border-color:var(--border-2);box-shadow:0 24px 60px -22px rgba(59,130,246,.65);}
 .project-visual{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
 .project-visual img,.project-gallery img{width:100%;height:100%;object-fit:cover;}
-.project-visual.portrait-fit{background:#080d1a;display:grid;place-items:center;}
-.project-visual.portrait-fit img{object-fit:contain;width:auto;max-width:100%;height:100%;}
+
+/* ALERTNET PORTRAIT IMAGE CENTERED IN FRAME */
+.project-visual.portrait-fit{
+  background:radial-gradient(circle at center,#16284d 0%,#070b14 78%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+}
+.project-visual.portrait-fit img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  border-radius:8px;
+}
+
 .project-gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
 .p-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:linear-gradient(145deg,#132859,#060b16);color:var(--blue-3);font-family:var(--font-display);font-weight:700;font-size:.98rem;letter-spacing:.06em;z-index:1;pointer-events:none;}
 .project-visual.has-img .p-fallback,.project-gallery.has-img .p-fallback{display:none;}
@@ -213,6 +230,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
 .contact-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);}
 .contact-list .ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:linear-gradient(135deg,rgba(59,130,246,.32),rgba(59,130,246,.07));color:var(--blue-2);}
+.contact-list .ico svg{width:17px;height:17px;}
 .contact-list .k{display:block;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
 .contact-list .v{display:block;font-size:.89rem;font-weight:500;color:var(--text);text-decoration:none;word-break:break-word;}
 .contact-list .v:hover{color:var(--blue-2);}
@@ -272,6 +290,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 </header>
 
 <main>
+  <!-- HOME / HERO -->
   <section class="hero" id="home">
     <div class="hero-bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="grid"></div></div>
     <div class="wrap hero-inner">
@@ -341,7 +360,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
     </div>
   </section>
 
-  <!-- UPDATED EDUCATION SECTION -->
+  <!-- EDUCATION — TERTIARY, SECONDARY, ELEMENTARY ALL VISIBLE -->
   <section class="section" id="education">
     <div class="wrap">
       <div class="section-head">
@@ -349,6 +368,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
         <h2>Educational <em>background</em>.</h2>
       </div>
       <div class="timeline">
+
         <article class="tl-item">
           <span class="tl-date">Tertiary</span>
           <h3>Bachelor of Science in Computer Engineering (BSCOMPE)</h3>
@@ -361,7 +381,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           <span class="tl-date">Secondary</span>
           <h3>Saint Joseph Academy of Candijay Bohol Inc.</h3>
           <span class="school">Secondary Education</span>
-          <p>Completed junior and senior high school education with a foundation in science, mathematics, and computer fundamentals.</p>
+          <p>Completed secondary education with a foundation in science, mathematics, and computer fundamentals.</p>
         </article>
 
         <article class="tl-item">
@@ -370,6 +390,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           <span class="school">Elementary Education</span>
           <p>Completed primary education in Candijay, Bohol.</p>
         </article>
+
       </div>
     </div>
   </section>
@@ -468,6 +489,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
       <div class="section-head"><p class="eyebrow">Projects</p><h2>Software, PCBs &amp; <em>hardware builds</em>.</h2></div>
       <div class="projects">
 
+        <!-- 1. ALERTNET (centered in frame) -->
         <article class="project">
           <div class="project-visual portrait-fit">
             <div class="p-fallback">ALERTNET · Hazard &amp; Fire Response UI</div>
@@ -483,6 +505,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 2. NUMERICAL PROJECT -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">NUMERICAL PROJECT · Root Finding Analysis</div>
@@ -498,12 +521,13 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 3. KOPI-I-QR-KO -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">KOPI-I-QR-KO Digital Menu</div>
             <img src="KOPI.jpg" alt="KOPI-I-QR-KO Digital Menu and Cart"
                  onload="markHasImg(this)"
-                 onerror="tryImgFallback(this, ['KOPI','kopi.jpg','kopi','kopi..jpg','KOPI..jpg','kopi.png','KOPI.png','assets/kopi.jpg'])">
+                 onerror="tryImgFallback(this, ['KOPI','kopi.jpg','kopi','kopi..jpg','KOPI..jpg','kopi.png','KOPI.png','assets/KOPI.jpg','assets/kopi.jpg'])">
           </div>
           <div class="project-body">
             <p class="project-kicker">QR Digital Café Ordering</p>
@@ -513,6 +537,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 4. PC BUILDER -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">PC BUILDER · Custom PC Platform</div>
@@ -527,6 +552,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 5. PCB FIRE ALARM -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">PCB Fire Alarm Prototype</div>
@@ -541,6 +567,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 6. PCB DESIGN, ETCHING & ASSEMBLY -->
         <article class="project">
           <div class="project-gallery">
             <div class="p-fallback">PCB CAD Layout · Trace Drawing · Soldered PCB</div>
@@ -561,6 +588,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 7. BREADBOARD & AUTOMATIC LAUNDRY LOGIC -->
         <article class="project">
           <div class="project-gallery">
             <div class="p-fallback">Breadboard Circuit · Automatic Laundry Logic</div>
@@ -578,6 +606,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           </div>
         </article>
 
+        <!-- 8. C PROGRAM RECEIPT OF JCO -->
         <article class="project">
           <div class="project-visual">
             <div class="p-fallback">C Program · Receipt of JCO</div>
