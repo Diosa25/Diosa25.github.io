@@ -147,7 +147,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .about-photo-caption strong{display:block;font-family:var(--font-display);font-size:.92rem;color:#fff;}
 .about-photo-caption span{display:block;margin-top:2px;font-size:.76rem;color:var(--blue-3);}
 
-/* EDUCATION TIMELINE — ALL 3 LEVELS */
+/* EDUCATION TIMELINE */
 .timeline{position:relative;padding-left:32px;}
 .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(59,130,246,.25));border-radius:2px;}
 .tl-item{position:relative;padding-bottom:28px;}
@@ -196,7 +196,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .project-visual{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
 .project-visual img,.project-gallery img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2;}
 
-/* ALERTNET PORTRAIT IMAGE — CENTERED IN THE MIDDLE OF FRAME */
+/* ALERTNET PORTRAIT IMAGE — CENTERED IN FRAME */
 .project-visual.portrait-fit{
   aspect-ratio: 3 / 4;
   background: radial-gradient(circle at center, #16284d 0%, #070b14 78%);
@@ -219,7 +219,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
   z-index: 2;
 }
 
-/* COFFEE VENDING CONTROLLER VISUAL */
+/* COFFEE VENDING CONTROLLER (DISCRETE IC) VISUAL */
 .vending-visual{
   background:radial-gradient(circle at 30% 20%,#1b3a6b 0%,#091122 70%,#050812 100%);
   display:grid;
@@ -228,42 +228,43 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
 .vending-graphic{
   position:relative;
   z-index:2;
-  width:86%;
-  padding:16px;
+  width:90%;
+  padding:14px;
   border-radius:14px;
-  border:1px solid rgba(96,165,250,.35);
-  background:rgba(6,12,26,.9);
+  border:1px solid rgba(96,165,250,.38);
+  background:rgba(6,12,26,.92);
   text-align:center;
 }
 .vending-graphic .vg-title{
   font-family:var(--font-display);
   font-weight:700;
-  font-size:.88rem;
+  font-size:.8rem;
   letter-spacing:.08em;
   color:var(--blue-3);
   text-transform:uppercase;
 }
-.vending-graphic .vg-slots{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  margin-top:12px;
+.vending-graphic .vg-chips{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  margin-top:9px;
 }
-.vending-graphic .vg-slot{
-  padding:8px 5px;
-  border-radius:8px;
-  background:rgba(59,130,246,.18);
-  border:1px solid rgba(96,165,250,.32);
-  font-size:.7rem;
+.vending-graphic .vg-chip{
+  padding:4px 7px;
+  border-radius:6px;
+  background:rgba(59,130,246,.2);
+  border:1px solid rgba(96,165,250,.35);
+  font-size:.65rem;
   font-weight:600;
   color:#dbeafe;
 }
 .vending-graphic .vg-status{
-  margin-top:10px;
-  font-size:.72rem;
+  margin-top:9px;
+  font-size:.69rem;
   color:var(--blue-2);
-  letter-spacing:.06em;
-  font-weight:500;
+  letter-spacing:.05em;
+  font-weight:600;
 }
 
 .project-gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#12244a,#060b16);}
@@ -352,7 +353,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
       <h1 class="hero-title">PORTFOLIO</h1>
       <p class="hero-name">Diosamabel Borres <span>Penaso</span></p>
       <p class="hero-role">BSCOMPE Student · Software &amp; Hardware Developer</p>
-      <p class="hero-lead">Bridging code and circuitry — building practical software applications, custom Printed Circuit Boards (PCBs), and embedded hardware systems at the University of Bohol.</p>
+      <p class="hero-lead">Bridging code and circuitry — building practical software applications, custom Printed Circuit Boards (PCBs), and discrete IC hardware systems at the University of Bohol.</p>
       <div class="hero-actions">
         <a href="#about" class="btn btn-primary">About Me</a>
         <a href="#projects" class="btn btn-ghost">View Projects</a>
@@ -414,7 +415,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
     </div>
   </section>
 
-  <!-- EDUCATION — TERTIARY, SECONDARY, ELEMENTARY ALL VISIBLE -->
+  <!-- EDUCATION — TERTIARY, SECONDARY, ELEMENTARY -->
   <section class="section" id="education">
     <div class="wrap">
       <div class="section-head">
@@ -427,7 +428,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           <span class="tl-date">Tertiary</span>
           <h3>Bachelor of Science in Computer Engineering (BSCOMPE)</h3>
           <span class="school">University of Bohol</span>
-          <p>Focused on software development, hardware systems, microcontrollers, circuit design, numerical methods, and custom PCB fabrication.</p>
+          <p>Focused on software development, hardware systems, digital logic and IC design, circuit analysis, numerical methods, and custom PCB fabrication.</p>
           <span class="honors">BSCOMPE Student</span>
         </article>
 
@@ -529,7 +530,7 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
         <div class="skill-group">
           <h3>Engineering &amp; Professional Skills</h3>
           <div class="skill"><div class="skill-head"><span>PCB Design &amp; Fabrication</span><span>86%</span></div><div class="skill-track"><div class="skill-fill" style="width:86%"></div></div></div>
-          <div class="skill"><div class="skill-head"><span>Basic Hardware Knowledge</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
+          <div class="skill"><div class="skill-head"><span>IC &amp; Basic Hardware Knowledge</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
           <div class="skill"><div class="skill-head"><span>Communication Skills</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
           <div class="skill"><div class="skill-head"><span>Leadership</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="width:88%"></div></div></div>
         </div>
@@ -617,8 +618,8 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           <div class="project-body">
             <p class="project-kicker">Embedded Hardware Project</p>
             <h3>PCB Fire Alarm System</h3>
-            <p>A custom-built fire alarm prototype housed in an enclosure, combining a breadboard circuit, LCD display, microcontroller, and alarm sensor modules.</p>
-            <ul class="tags"><li>Fire Alarm</li><li>Microcontroller</li><li>Sensor Circuit</li></ul>
+            <p>A custom-built fire alarm prototype housed in an enclosure, combining a breadboard circuit, LCD display, IC chips, and alarm sensor modules.</p>
+            <ul class="tags"><li>Fire Alarm</li><li>IC Chips</li><li>Sensor Circuit</li></ul>
           </div>
         </article>
 
@@ -638,8 +639,8 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
           <div class="project-body">
             <p class="project-kicker">Custom Printed Circuit Board</p>
             <h3>PCB Design, Etching &amp; Assembly</h3>
-            <p>Designed the trace layout in CAD, drew and etched the copper board, soldered the microcontroller, buzzer, sensors, LEDs, and resistors, and tested the finished PCB prototype.</p>
-            <ul class="tags"><li>PCB CAD</li><li>Etching</li><li>Soldering</li><li>Hardware</li></ul>
+            <p>Designed the trace layout in CAD, drew and etched the copper board, soldered the IC chips, buzzer, sensors, LEDs, and resistors, and tested the finished PCB prototype.</p>
+            <ul class="tags"><li>PCB CAD</li><li>Etching</li><li>Soldering</li><li>ICs</li></ul>
           </div>
         </article>
 
@@ -657,33 +658,39 @@ h2 em{font-style:normal;background:linear-gradient(120deg,var(--blue-3),var(--bl
             <p class="project-kicker">Digital Logic &amp; Breadboarding</p>
             <h3>Breadboard &amp; Automatic Laundry Logic</h3>
             <p>Hands-on logic circuit assemblies built on breadboards using IC chips, jumper wires, LEDs, and control logic for an automatic laundry machine prototype.</p>
-            <ul class="tags"><li>Breadboarding</li><li>Digital Logic</li><li>Circuit Prototype</li></ul>
+            <ul class="tags"><li>Breadboarding</li><li>IC Logic</li><li>Circuit Prototype</li></ul>
           </div>
         </article>
 
-        <!-- 8. COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER -->
+        <!-- 8. COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER (DISCRETE IC HARDWARE) -->
         <article class="project">
           <div class="project-visual vending-visual">
             <div class="p-fallback">COIN-OPERATED COFFEE VENDING MACHINE CONTROLLER</div>
-            <img src="coffeevending.jpg" alt="Coin-Operated Coffee Vending Machine Controller"
+            <img src="coffeevending.jpg" alt="Coin-Operated Coffee Vending Machine Controller discrete IC circuit"
                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
                  onload="markHasImg(this)"
-                 onerror="tryImgFallback(this, ['coffee.jpg','vending.jpg','vendingmachine.jpg','robotics.jpg','assets/coffeevending.jpg'])">
+                 onerror="tryImgFallback(this, ['coffee.jpg','vending.jpg','vendingmachine.jpg','robotics.jpg','breadboard.jpg','assets/coffeevending.jpg'])">
             <div class="vending-graphic">
-              <div class="vg-title">Coffee Vending Controller</div>
-              <div class="vg-slots">
-                <div class="vg-slot">COIN IN</div>
-                <div class="vg-slot">SELECT</div>
-                <div class="vg-slot">DISPENSE</div>
+              <div class="vg-title">Coffee Vending Controller · Discrete ICs</div>
+              <div class="vg-chips">
+                <span class="vg-chip">NE555</span>
+                <span class="vg-chip">CD4013</span>
+                <span class="vg-chip">74LS00</span>
+                <span class="vg-chip">74LS08</span>
+                <span class="vg-chip">NE556</span>
+                <span class="vg-chip">TIP122</span>
+                <span class="vg-chip">2N2222</span>
               </div>
-              <div class="vg-status">CREDIT · READY · RELAY CONTROL</div>
+              <div class="vg-status">5.2 s DISPENSE TIMER · ~1 Hz BUZZER · 5 V REGULATED</div>
             </div>
           </div>
           <div class="project-body">
-            <p class="project-kicker">Embedded Systems &amp; Automation</p>
+            <p class="project-kicker">Discrete IC Hardware · Sequential State Logic</p>
             <h3>Coin-Operated Coffee Vending Machine Controller</h3>
-            <p>A microcontroller-based coin-operated coffee vending machine controller that validates inserted coins, tracks accumulated credit, activates drink selection, and triggers dispensing relays and indicator displays.</p>
-            <ul class="tags"><li>Microcontroller</li><li>Coin Acceptor</li><li>Relay Control</li><li>Automation</li></ul>
+            <p>
+              Designed entirely in discrete hardware without a microcontroller: detects a coin, awaits user command, dispenses coffee for a fixed 5.2 s interval, and signals completion. Uses an infrared obstacle sensor + NE555 timer for coin detection, a CD4013 dual D flip-flop for coin credit and completion states, 74LS00 and 74LS08 gates for control and indication logic, NE556 monostable pump timer and ~1 Hz astable buzzer oscillator, plus TIP122 and 2N2222 drivers. Designed via sequential state analysis, Boolean algebra, and Karnaugh maps (5 ICs, 2 flip-flops, 7 logic gates) and verified on a regulated 5 V breadboard prototype—all test steps passed.
+            </p>
+            <ul class="tags"><li>Discrete ICs</li><li>CD4013 / NE555 / NE556</li><li>Karnaugh Maps</li><li>5.2 s Pump Timer</li></ul>
           </div>
         </article>
 
